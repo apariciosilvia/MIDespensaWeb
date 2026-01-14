@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <title>Mi Despensa</title>
+  <meta name="description" content="Mi Despensa: inventario, lista de compra y control de productos en un solo lugar." />
+
+  <style>
+    :root{
+      --primary: #2F9145;
+      --primary-2: #1F6F34;
+
+      --bg: #F8FFF4;
+      --surface: #FFFFFF;
+      --surface-2: #F0F2F8;
+      --text: #0F172A;
+      --text-2: #475569;
+      --border: rgba(15, 23, 42, .10);
+
+      --shadow: 0 12px 35px rgba(15, 23, 42, .12);
+      --shadow-soft: 0 8px 22px rgba(15, 23, 42, .10);
+
+      --max: 1120px;
+    }
+
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+        margin:0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+        background: linear-gradient(to bottom, color-mix(in srgb, var(--primary) 8%, var(--bg)) 5%, var(--bg) 100%);
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        background-attachment: fixed;
+        color: var(--text);
+        overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .container{ width: calc(100% - 28px); margin:0 auto; }
+    .icon{ width:18px; height:18px; display:inline-block; }
+    :focus-visible{
+      outline: 3px solid color-mix(in srgb, var(--primary) 55%, transparent);
+      outline-offset: 2px;
+      border-radius: 12px;
+    }
+
+    .logo-img{
+      width:45%;
+      height:45%;
+      border-radius: 18px;
+      border: 1px solid color-mix(in srgb, var(--primary) 55%, var(--border));
+      background: color-mix(in srgb, var(--surface) 85%, transparent);
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent),
+        0 0 19px color-mix(in srgb, var(--primary) 55%, transparent),
+        0 0 39px color-mix(in srgb, var(--primary) 35%, transparent),
+        var(--shadow-soft);
+      object-fit: cover;
+      display:block;
+      flex: 0 0 auto;
+      overflow:hidden;
+      margin-bottom: 10%;
+    }
+
+    .page-pad{ padding-top: 34px; }
+
+    /* HERO */
+    .hero{ padding: 26px 0 8px; }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items:start;
+    }
+
+    .hero .hero-grid > div{
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+
+    .hero-brand{
+      display:flex;
+      justify-content:center;
+      width: 100%;
+     
+    }
+
+    .tittle{
+      font-weight: bolder;
+      background-clip: text;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+ 
+    .hero h1{
+      margin: 0;
+      font-size: 36px;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      max-width: 22ch;
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .hero .lead{
+      margin: 12px 0 14px;
+      color: var(--text-2);
+      font-size:15px;
+      line-height:1.55;
+      max-width: 60ch;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .chips{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+    .chip{
+      font-size:13px;
+      color: var(--text-2);
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+      padding:8px 10px;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-weight: 700;
+    }
+
+    /* TÍTULOS */
+    section{ padding: 44px 0; }
+    .section-head{ margin-bottom: 14px; }
+    .section-head .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 950;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--primary) 85%, var(--text));
+    }
+    .section-head .eyebrow::before{
+      content:"";
+      width: 10px; height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 12%, transparent);
+    }
+    .section-head h2{
+      margin: 10px 0 8px;
+      font-size: 27px;
+      letter-spacing: -0.02em;
+      line-height: 1.06;
+    }
+    .section-head p{
+      margin:0;
+      color: var(--text-2);
+      font-size: 13px;
+      line-height: 1.6;
+      max-width: 70ch;
+    }
+    .section-divider{
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin-top: 16px;
+    }
+
+    /* DEMO (iframes) */
+    .demo-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .demo{
+      border:1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      border-radius: 24px;
+      padding: 14px;
+      transition: .18s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .demo::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background:
+        radial-gradient(520px 260px at 20% 0%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 60%),
+        radial-gradient(520px 260px at 100% 20%, color-mix(in srgb, var(--primary-2) 16%, transparent), transparent 60%);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .demo > *{ position:relative; }
+    .demo:hover{ transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+
+    .demo h3{
+      margin: 2px 0 10px;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .video-container{
+      width:100%;
+      border-radius: 18px;
+      overflow:hidden;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+      box-shadow: var(--shadow-soft);
+      aspect-ratio: 16 / 9;
+    }
+    .video-container iframe{
+      width:100%;
+      height:100%;
+      border:0;
+      display:block;
+    }
+    .meta-note{
+      display:block;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+
+/* FEATURES (más atractivas) */
+.feature-grid{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.feature{
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border-radius: 26px;
+  padding: 18px;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  overflow:hidden;
+  position:relative;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .06);
+  place-items: center;
+}
+
+.feature::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  background:
+    radial-gradient(560px 260px at 0% 0%, color-mix(in srgb, var(--primary) 20%, transparent), transparent 60%),
+    radial-gradient(560px 260px at 100% 35%, color-mix(in srgb, var(--primary-2) 14%, transparent), transparent 60%);
+  opacity:.95;
+  pointer-events:none;
+}
+
+.feature::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius: 26px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 16%, transparent);
+  pointer-events:none;
+  opacity:.85;
+}
+
+.feature > *{ position:relative; }
+
+.feature:hover{
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+  box-shadow: 0 18px 44px rgba(15, 23, 42, .12);
+}
+
+.feature .ico{
+  width:52px;
+  height:52px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  display:grid;
+  place-items:center;
+  margin-bottom: 12px;
+  box-shadow:
+    0 10px 22px color-mix(in srgb, var(--primary) 14%, rgba(0,0,0,.22)),
+    inset 0 0 0 1px rgba(255,255,255,.22);
+}
+
+.feature .ico .material-symbols-outlined{
+  color: var(--surface);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.feature b{
+  display:block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.feature p{
+  margin:0;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+  .download-grid{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .download-card{
+    border:1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+    background: color-mix(in srgb, var(--surface) 86%, transparent);
+    border-radius: 24px;
+    padding: 16px;
+    transition: .18s ease;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .download-card::before{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    background:
+      radial-gradient(520px 260px at 0% 0%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 60%),
+      radial-gradient(520px 260px at 100% 30%, color-mix(in srgb, var(--primary-2) 14%, transparent), transparent 60%);
+    opacity:.9;
+    pointer-events:none;
+  }
+
+  .download-card > *{ position:relative; }
+
+  .download-card:hover{
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .download-top{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .download-badge{
+    width:48px;
+    height:48px;
+    border-radius: 18px;
+    border:1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    display:grid;
+    place-items:center;
+    color: var(--surface);
+    flex: 0 0 auto;
+  }
+
+  .download-title{
+    display:flex;
+    flex-direction:column;
+    gap: 3px;
+    min-width:0;
+  }
+
+  .download-title b{
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+
+  .download-title small{
+    color: var(--text-2);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .download-text{
+    margin: 0 0 12px;
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .download-actions{
+    display:flex;
+    gap: 10px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-bottom: 10px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 86%, transparent);
+    font-weight: 900;
+    font-size: 13px;
+    transition: .18s ease;
+    cursor:pointer;
+  }
+
+  .btn:hover{
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn.primary{
+    border:0;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    box-shadow: 0 14px 36px color-mix(in srgb, var(--primary) 28%, rgba(0,0,0,.24));
+  }
+
+  .btn.primary:hover{
+    box-shadow: 0 18px 44px color-mix(in srgb, var(--primary) 34%, rgba(0,0,0,.28));
+  }
+
+  /* desplegable */
+  .steps-collapsible{
+    margin-top: 12px;
+    border:1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    border-radius: 18px;
+    padding: 14px;
+    overflow:hidden;
+    max-height: 0px;
+    opacity: 0;
+    transform: translateY(-2px);
+    transition: max-height .22s ease, opacity .18s ease, transform .18s ease;
+  }
+
+  .steps-collapsible[hidden]{
+    display:block; /* para permitir animación con max-height */
+    max-height: 0px;
+    opacity: 0;
+    transform: translateY(-2px);
+    padding-top: 0;
+    padding-bottom: 0;
+    border-width: 0;
+    margin-top: 0;
+  }
+
+  /* cuando está abierto (lo deja sin hidden y el JS ajusta max-height) */
+  .btn-toggle .chevron{
+    margin-left: 2px;
+    transition: transform .18s ease;
+  }
+
+  .btn-toggle[aria-expanded="true"] .chevron{
+    transform: rotate(180deg);
+  }
+
+  .steps-collapsible b{
+    display:block;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  .steps{
+    margin: 0;
+    padding-left: 18px;
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* TABLET/DESKTOP */
+  @media (min-width: 640px){
+    .download-grid{ grid-template-columns: 1fr 1fr; }
+  }
+
+
+
+   /* TECH (más bonito) */
+.cards{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.tcard{
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--border));
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border-radius: 24px;
+  padding: 16px;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  position:relative;
+  overflow:hidden;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+}
+
+.tcard::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  background:
+    radial-gradient(540px 260px at 0% 0%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 60%),
+    radial-gradient(540px 260px at 100% 30%, color-mix(in srgb, var(--primary-2) 12%, transparent), transparent 60%);
+  opacity:.95;
+  pointer-events:none;
+}
+
+.tcard > *{ position:relative; }
+
+.tcard:hover{
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+  box-shadow: 0 18px 44px rgba(15, 23, 42, .12);
+}
+
+.tech-logo{
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  display:grid;
+  place-items:center;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-soft);
+  overflow:hidden;
+}
+
+.tech-logo img{
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display:block;
+}
+
+.tcard-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.pill-mini{
+  font-size: 11px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border));
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  color: var(--text-2);
+  white-space:nowrap;
+  font-weight: 900;
+}
+
+.tcard b{
+  display:block;
+  font-size: 14.5px;
+  letter-spacing: -0.01em;
+}
+
+.tcard p{
+  margin: 0;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* Responsive */
+@media (min-width: 640px){
+  .cards{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px){
+  .cards{ grid-template-columns: repeat(3, 1fr); }
+}
+
+
+      /* TEAM */
+      .team-grid{
+        display:grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .member{
+        position:relative;
+        border-radius: 26px;
+        overflow:hidden;
+        border: 2px solid var(--border);
+        background: color-mix(in srgb, var(--surface) 84%, transparent);
+        transition: .18s ease;
+      }
+      .member:hover{ transform: translateY(-3px); box-shadow: var(--shadow); }
+      .member-top{
+        padding: 14px 14px 12px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap: 12px;
+        background:var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+      .img-linkedin{
+        width:60px; height:60px;
+        border-radius: 15px;
+        background:
+          radial-gradient(16px 16px at 30% 30%, rgba(255,255,255,.40), transparent 60%),
+          linear-gradient(135deg, var(--primary), var(--primary-2));
+        box-shadow: 0 11px 20px color-mix(in srgb, var(--primary) 5%, rgba(0,0,0,.22));
+        display:grid;
+        place-items:center;
+        color: white;
+        font-weight: 950;
+        letter-spacing: .06em;
+        flex: 0 0 auto;
+      }
+      .member-title{
+        display:flex;
+        flex-direction:column;
+        gap: 4px;
+        min-width:0;
+        flex: 1;
+      }
+      .member-title b{
+        font-size: 15px;
+        letter-spacing: -0.01em;
+      }
+      .member-title small{
+        color: var(--text-2);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .email{
+        font-size: 11px;
+        font-weight: 950;
+        padding: 8px 10px;
+        border-radius: 10px;
+        border: 1px solid var(--surface);
+        background: var(--primary);
+      }
+      .email .material-symbols-outlined{
+          color: var(--surface);
+      }
+
+      .member-body{
+        padding: 12px 14px 14px;
+        display:flex;
+        flex-direction:column;
+        gap: 10px;
+      }
+      .member-body p{
+        margin:0;
+        color: var(--text-2);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      .member-actions{
+        display:flex;
+        gap: 10px;
+        flex-wrap:wrap;
+      }
+      .member-actions a{
+        display:inline-flex;
+        align-items:center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--surface) 86%, transparent);
+        font-weight: 900;
+        font-size: 13px;
+        transition: .18s ease;
+      }
+      .member-actions a:hover{ transform: translateY(-1px); box-shadow: var(--shadow-soft); }
+      .member-actions a.primary{
+        border: 0;
+        color: white;
+        background: linear-gradient(135deg, var(--primary), var(--primary-2));
+        box-shadow: 0 14px 36px color-mix(in srgb, var(--primary) 28%, rgba(0,0,0,.24));
+      }
+      .member-actions a.primary:hover{ box-shadow: 0 18px 44px color-mix(in srgb, var(--primary) 34%, rgba(0,0,0,.28)); }
+
+    /* OBJECTIVES */
+    .objective-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .objective{
+      border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border-radius: 28px;
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+      box-shadow: 0 14px 38px rgba(15, 23, 42, .10);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      text-align: center;    
+      place-items: center;
+    }
+
+    .objective::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background:
+        radial-gradient(680px 300px at 0% 0%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 62%),
+        radial-gradient(680px 300px at 100% 30%, color-mix(in srgb, var(--primary-2) 16%, transparent), transparent 62%);
+      opacity:.95;
+      pointer-events:none;
+    }
+
+    .objective::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius: 28px;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 16%, transparent);
+      pointer-events:none;
+      opacity:.9;
+    }
+
+    .objective > *{ position:relative; }
+
+    .objective:hover{
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+      box-shadow: 0 22px 52px rgba(15, 23, 42, .14);
+    }
+
+    .objective .ico{
+      width:56px;
+      height:56px;
+      border-radius: 20px;
+      border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      display:grid;
+      place-items:center;
+      margin-bottom: 12px;
+      box-shadow:
+        0 12px 28px color-mix(in srgb, var(--primary) 14%, rgba(0,0,0,.22)),
+        inset 0 0 0 1px rgba(255,255,255,.22);
+    }
+
+    .objective .ico .material-symbols-outlined{
+      color: var(--surface);
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .objective b{
+      display:block;
+      margin-bottom: 8px;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .objective p{
+      margin:0;
+      color: var(--text-2);
+      font-size: 13.5px;
+      line-height: 1.65;
+      max-width: 75ch;
+    }
+
+
+      footer{
+        padding: 22px 0 30px;
+        border-top: 1px solid var(--border);
+        color: var(--text);
+        font-size: 13px;
+      }
+      .foot{
+        display:flex;
+        flex-direction:column;
+        gap: 10px;
+        align-items:center;
+        font-weight: 500;
+      }
+
+      /* TABLET */
+      @media (min-width: 640px){
+        .logo-img{ width:25%; height:25%; }
+        .container{ width: min(720px, calc(100% - 40px)); }
+        .hero h1{ font-size: 44px; max-width: 26ch; }
+        .feature-grid{ grid-template-columns: repeat(2, 1fr); }
+        .cards{ grid-template-columns: repeat(2, 1fr); }
+        .demo-grid{ grid-template-columns: 1fr 1fr; }
+        .team-grid{ grid-template-columns: 1fr 1fr; }
+
+      }
+
+      /* DESKTOP */
+      @media (min-width: 1024px){
+        .logo-img{ width:20%; height:20%; }
+        .container{ width: min(var(--max), calc(100% - 40px)); }
+        .hero h1{ font-size: 56px; max-width: 28ch; }
+        section{ padding: 56px 0; }
+        .feature-grid{ grid-template-columns: repeat(4, 1fr); }
+        .cards{ grid-template-columns: repeat(3, 1fr); }
+        .team-grid{ grid-template-columns: repeat(2, 1fr); }
+        
+      }
+  </style>
+</head>
+
+<body>
+  <main id="top" class="page-pad">
+
+    <!-- SECCIÓN DE INICIO START -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-brand">
+              <img class="logo-img" src="img/logo-mi-despensa.png" alt="Logo Mi Despensa" />
+            </div>
+
+            <h1 style="margin:0;"><span class="tittle">MI DESPENSA,</span><br/>lleva el control de tu casa y compra</h1>
+
+            <p class="lead" style="margin-top:12px;">
+              Controla lo que tienes en casa, encuentra productos rápido y prepara tu lista de compra en segundos.
+            </p>
+
+            <div class="chips">
+              <span class="chip">Inventario por despensas</span>
+              <span class="chip">Control de caducidades</span>
+              <span class="chip">Lista de compra rápida</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- SECCIÓN DE INICIO START -->
+  
+    <!-- SECCIÓN DE FUNCIONES START -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Funciones y ventajas</div>
+          <h2>Lo que Mi Despensa hace por ti</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature">
+            <div class="ico" aria-hidden="true">
+              <span class="material-symbols-outlined">inventory_2</span>
+            </div>
+            <b>Inventario por despensas</b>
+            <p>Organiza por ubicación (cocina, nevera, armario) y encuentra todo al instante.</p>
+          </div>
+
+          <div class="feature">
+            <div class="ico" aria-hidden="true">
+              <span class="material-symbols-outlined">shopping_cart</span>
+            </div>
+            <b>Lista de compra express</b>
+            <p>Apunta lo que falta y llévalo listo al súper en segundos.</p>
+          </div>
+          
+          <div class="feature">
+            <div class="ico" aria-hidden="true">
+              <span class="material-symbols-outlined">home_work</span>
+            </div>
+            <b>Varias casas y ubicaciones</b>
+            <p>Gestiona varias despensas (casa, pueblo, trastero) sin mezclar productos.</p>
+          </div>
+          
+          <div class="feature">
+            <div class="ico" aria-hidden="true">
+              <span class="material-symbols-outlined">swap_horiz</span>
+            </div>
+            <b>Mover productos entre despensas</b>
+            <p>Mueve productos fácilmente entre tus distintas despensas.</p>
+          </div>
+
+          <div class="feature">
+            <div class="ico" aria-hidden="true">
+              <span class="material-symbols-outlined">event</span>
+            </div>
+            <b>Caducidades bajo control</b>
+            <p>Prioriza lo que caduca antes para evitar desperdicio de comida.</p>
+          </div>
+          
+
+          <div class="feature">
+            <div class="ico" aria-hidden="true">
+              <span class="material-symbols-outlined">sync</span>
+            </div>
+            <b>Sincronización en tiempo real</b>
+            <p>Cualquier cambio se actualiza al momento para todos los miembros de la casa.</p>
+          </div>
+
+
+          <div class="feature">
+            <div class="ico" aria-hidden="true">
+              <span class="material-symbols-outlined">cloud_done</span>
+            </div>
+            <b>Datos en la nube</b>
+            <p>Tu inventario queda guardado y sincronizado aunque cambies de móvil.</p>
+          </div>
+
+
+          <div class="feature">
+            <div class="ico" aria-hidden="true">
+              <span class="material-symbols-outlined">group_add</span>
+            </div>
+            <b>Invitación por código</b>
+            <p>Comparte tu despensa con tu familia usando un código para unirse en segundos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- SECCIÓN DE FUNCIONES END -->
+
+    <!-- SECCIÓN DE DESCARGA START -->
+    <section id="download">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Descarga</div>
+          <h2>Empieza hoy mismo</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="download-grid">
+          <!-- ANDROID APK START -->
+          <div class="download-card">
+            <div class="download-top">
+              <div class="download-badge" aria-hidden="true">
+                <span class="material-symbols-outlined">android</span>
+              </div>
+              <div class="download-title">
+                <b>Android</b>
+                <small>Instala el APK</small>
+              </div>
+            </div>
+
+            <p class="download-text">
+              Descarga la app y ten tu despensa bajo control.
+            </p>
+
+            <div class="download-actions">
+
+              <a class="btn primary" href="" download>
+                <span class="material-symbols-outlined">download</span>
+                Descargar APK
+              </a>
+
+              <button class="btn btn-toggle" type="button" aria-controls="download-steps" aria-expanded="false">
+                <span class="material-symbols-outlined">help</span>
+                Cómo instalar
+                <span class="material-symbols-outlined chevron" aria-hidden="true">expand_more</span>
+              </button>
+            </div>
+
+            <div id="download-steps" class="steps-collapsible" hidden>
+              <b>Instalación en Android</b>
+              <ol class="steps">
+                <li>Descarga el APK desde el botón de arriba.</li>
+                <li>Ábrelo desde “Descargas”.</li>
+                <li>Si sale aviso: Ajustes → Seguridad → “Instalar apps desconocidas” → Permitir.</li>
+                <li>Instala y listo.</li>
+              </ol>
+            </div>
+          </div>
+          <!-- ANDROID APK END -->
+
+          <!-- WEB / iPHONE START-->
+          <div class="download-card">
+            <div class="download-top">
+              <div class="download-badge" aria-hidden="true">
+                <span class="material-symbols-outlined">language</span>
+              </div>
+              <div class="download-title">
+                <b>Acceso desde la web</b>
+                <small>iPhone y cualquier dispositivo</small>
+              </div>
+            </div>
+
+            <p class="download-text">
+              Si usas iPhone o no quieres instalar la APK, también puedes acceder mediante nuestra web.
+            </p>
+
+            <div class="download-actions">
+              <a class="btn primary" href="" target="_blank" rel="noopener">
+                <span class="material-symbols-outlined">open_in_new</span>
+                Abrir Mi Despensa
+              </a>
+
+              <button class="btn btn-toggle" type="button" aria-controls="ios-steps" aria-expanded="false">
+                <span class="material-symbols-outlined">add_to_home_screen</span>
+                Cómo añadir al inicio en iPhone
+                <span class="material-symbols-outlined chevron" aria-hidden="true">expand_more</span>
+              </button>
+            </div>
+
+            <div id="ios-steps" class="steps-collapsible" hidden>
+              <b>iPhone: añadir como app</b>
+              <ol class="steps">
+                <li>Abre la web desde tu navegador.</li>
+                <li>Pulsa el botón de compartir.</li>
+                <li>Elige “Añadir a pantalla de inicio”.</li>
+                <li>Listo: la tendrás como una app.</li>
+              </ol>
+            </div>
+          </div>
+          <!-- WEB / iPHONE END -->
+        </div>
+      </div>
+    </section>
+    <!-- SECCIÓN DE DESCARGA END -->
+
+    <!-- SECCIÓN DE DEMOSTRACIÓN START -->
+    <section id="demo">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Demostración</div>
+          <h2>Accede a la demo y al prototipo</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="demo-grid">
+          <!-- DEMO YOUTUBE START -->
+          <article class="demo">
+            <h3>Demo (YouTube)</h3>
+            <div class="video-container">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/Sbc_rqb0tAI"
+                title="Demo Mi Despensa (YouTube)"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </article>
+          <!-- DEMO YOUTUBE END -->
+
+          <!-- DEMO PROTOTIPO START -->
+          <article class="demo">
+            <h3>Prototipo (Visme)</h3>
+            <div class="video-container">
+              <iframe
+                src="https://my.visme.co/view/q69oq019-prototipo-mi-despensa#s1"
+                title="Prototipo Mi Despensa (Visme)"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </article>
+          <!-- DEMO PROTOTIPO END -->
+        </div>
+      </div>
+    </section>
+    <!-- SECCIÓN DE DEMOSTRACIÓN END -->
+
+ <!-- SECCIÓN DE TECNOLOGÍAS START -->
+<section id="tech">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Tecnologías</div>
+      <h2>Construida con un stack moderno</h2>
+      <p>Herramientas pensadas para rendimiento, mantenibilidad y experiencia móvil.</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="cards">
+      <div class="tcard">
+        <div class="tech-logo" aria-hidden="true">
+          <img src="img/ionicYvue.png" alt="" />
+        </div>
+        <div class="tcard-top">
+          <b>Ionic + Vue</b>
+          <span class="pill-mini">Frontend</span>
+        </div>
+        <p>Interfaz móvil, componentes y navegación tipo app.</p>
+      </div>
+
+      <div class="tcard">
+        <div class="tech-logo" aria-hidden="true">
+          <img src="img/ts.png" alt="" />
+        </div>
+        <div class="tcard-top">
+          <b>TypeScript</b>
+          <span class="pill-mini">Lenguaje</span>
+        </div>
+        <p>Tipado para un código más robusto y mantenible.</p>
+      </div>
+
+      <div class="tcard">
+        <div class="tech-logo" aria-hidden="true">
+          <img src="img/Capacitor.png" alt="" />
+        </div>
+        <div class="tcard-top">
+          <b>Capacitor</b>
+          <span class="pill-mini">Móvil</span>
+        </div>
+        <p>Empaquetado y acceso a capacidades nativas en Android.</p>
+      </div>
+
+      <div class="tcard">
+        <div class="tech-logo" aria-hidden="true">
+          <img src="img/firebase.png" alt="" />
+        </div>
+        <div class="tcard-top">
+          <b>Firebase Database/Hosting</b>
+          <span class="pill-mini">DB/Hosting</span>
+        </div>
+        <p>Persistencia en la nube para productos, despensas y cambios/Despliegue rápido de la web con HTTPS y buen rendimiento.</p>
+      </div>
+
+      <div class="tcard">
+        <div class="tech-logo" aria-hidden="true">
+          <img src="img/cloudinary.png" alt="" />
+        </div>
+        <div class="tcard-top">
+          <b>Cloudinary</b>
+          <span class="pill-mini">Imágenes</span>
+        </div>
+        <p>Alojamiento y entrega optimizada de imágenes de la app.</p>
+      </div>
+
+      <div class="tcard">
+        <div class="tech-logo" aria-hidden="true">
+          <img src="img/figma.png" alt="" />
+        </div>
+        <div class="tcard-top">
+          <b>Figma</b>
+          <span class="pill-mini">Diseño</span>
+        </div>
+        <p>Bocetos y prototipos para validar la interfaz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SECCIÓN DE TECNOLOGÍAS END -->
+
+
+    <!-- SECCIÓN DE EQUIPO START -->
+    <section id="team">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Equipo</div>
+          <h2>Las personas detrás de Mi Despensa</h2>
+          <p>Dos perfiles complementarios para convertir una idea en una app real.</p>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="team-grid">
+          <!-- PARTICIPANTE 1 START -->
+          <article class="member">
+            <div class="member-top">
+              <img class="img-linkedin" src="img/Silvia.jpg" alt="Foto Silvia Aparicio Martín">
+              <div class="member-title">
+                <b>Silvia Aparicio Martín</b>
+                <small>Diseño UI/UX · Frontend · Desarrollo de interfaz</small>
+              </div>
+              <button class="email" onclick="window.location.href='mailto:silvia.aparicio.martin@gmail.com'">
+                <span class="material-symbols-outlined">mail</span>
+              </button>
+            </div>
+
+            <div class="member-body">
+              <p>
+                Responsable del diseño integral de la aplicación: bocetos y prototipos en Figma, maquetación 
+                en HTML y CSS con Ionic + Vue, implementación de modo oscuro y sistema de colores, e integración 
+                del diseño con la lógica y métodos existentes para asegurar una experiencia fluida y funcional.
+              </p>
+              <div class="member-actions">
+                <a class="primary" href="https://www.linkedin.com/in/silvia-aparicio-mart%C3%ADn-bb465b333" target="_blank" rel="noopener">
+                  Ver perfil
+                  <span class="material-symbols-outlined">open_in_new</span>
+                </a>
+              </div>
+            </div>
+          </article>
+          <!-- PARTICIPANTE 1 END -->
+
+          <!-- PARTICIPANTE 2 START -->
+          <article class="member">
+            <div class="member-top">
+              <img class="img-linkedin" src="img/Manuel.jpg" alt="Foto Manuel Sanz Romero">
+              <div class="member-title">
+                <b>Manuel Sanz Romero</b>
+                <small>Lógica · Infraestructura · Frontend</small>
+              </div>
+              <button class="email" onclick="window.location.href='mailto:sanzromerom@gmail.com'">
+                <span class="material-symbols-outlined">mail</span>
+              </button>
+            </div>
+
+            <div class="member-body">
+              <p>
+                Encargado de la arquitectura técnica: diseño de la base de datos en la nube, desarrollo de la 
+                lógica y funcionalidades en TypeScript/Vue, identificación de dispositivos sin necesidad de login,
+                copias de seguridad con importación y exportación de datos, alojamiento optimizado de imágenes,
+                despliegue en Firebase y generación de la APK con Capacitor.
+              </p>
+              <div class="member-actions">
+                <a class="primary" href="https://www.linkedin.com/in/manuel-sanz-romero-6a8797320" target="_blank" rel="noopener">
+                  Ver perfil
+                  <span class="material-symbols-outlined">open_in_new</span>
+                </a>
+              </div>
+            </div>
+          </article>
+          <!-- PARTICIPANTE 2 END -->
+        </div>
+      </div>
+    </section>
+    <!-- SECCIÓN DE EQUIPO END -->
+
+    <!-- SECCIÓN DE OBJETIVO START -->
+    <section id="objective">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Objetivo</div>
+          <h2>¿Cuál fue nuestro propósito?</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="objective-grid">
+          <div class="objective">
+            <div class="ico" aria-hidden="true">
+              <span class="material-symbols-outlined">emoji_objects</span>
+            </div>
+            <b>Organizar la despensa y comprar con cabeza</b>
+            <p>
+              Creamos Mi Despensa porque es muy fácil perder la cuenta de lo que tienes en casa, 
+              y aún más cuando también guardas cosas en otra vivienda, como la del pueblo. La aplicación 
+              nace de una necesidad real: tener todo el inventario en un solo lugar, controlar caducidades 
+              y compartir la lista de la compra para evitar compras duplicadas y desperdicio. El proyecto 
+              une diseño y tecnología para convertir ese problema cotidiano en una solución práctica y fácil de usar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- SECCIÓN DE OBJETIVO END -->
+
+    <footer>
+    <div class="container">
+      <div class="foot">
+        <div>© <span id="year">2026</span> Mi Despensa</div>
+      </div>
+    </div>
+    </footer>
+  </main>
+
+  <script>
+
+  (function () {
+      const toggles = document.querySelectorAll("#download .btn-toggle");
+
+      toggles.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("aria-controls");
+          const panel = document.getElementById(targetId);
+          if (!panel) return;
+
+          const isOpen = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", String(!isOpen));
+          panel.hidden = isOpen;
+
+          // Animación simple (altura)
+          if (!isOpen) {
+            panel.style.maxHeight = "0px";
+            panel.style.opacity = "0";
+            panel.style.transform = "translateY(-2px)";
+            requestAnimationFrame(() => {
+              panel.style.maxHeight = panel.scrollHeight + "px";
+              panel.style.opacity = "1";
+              panel.style.transform = "translateY(0)";
+            });
+          } else {
+            panel.style.maxHeight = panel.scrollHeight + "px";
+            requestAnimationFrame(() => {
+              panel.style.maxHeight = "0px";
+              panel.style.opacity = "0";
+              panel.style.transform = "translateY(-2px)";
+            });
+          }
+        });
+      });
+    })();
+    
+    document.getElementById("year2").textContent = new Date().getFullYear();
+
+  </script>
+</body>
+</html>
