@@ -1,0 +1,62 @@
+<div align="center">
+  <img src="img/logo-mi-despensa.png" alt="Logo Mi Despensa" width="100" height="100" style="display:block;" />
+  <h1 style="margin: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; gap: 10px;">
+  <span>Mi Despensa</span>
+</h1>
+<p> 
+  <b>Proyecto de portafolio versión web de presentación</b> realizado por <b>Manuel Sanz Romero</b> y <b>Silvia Aparicio Martín.</b><br/> Organiza tu despensa, ahorra tiempo y evita desperdicio.
+</p>
+</div>
+
+---
+
+## ✨ Qué es
+
+**Mi Despensa** es una aplicación móvil para gestionar tu despensa. En la que podrás administrar tu productos y sus caducidades, mediante una organización de la despensa con una interfaz clara y agradable.
+Este repositorio es de la web de presentación de nuestro proyecto: Mi Despensa.
+
+---
+
+## 👁️ Observaciones
+
+En esta web podremos:
+- Ver las funciones y ventajas de **Mi Despensa**.
+- Acceder a la descarga de la aplicación o acceder su correspondiente web.
+- Ver un vídeo de demostración de uso de **YouTube** o ver el **Prototipo (Visme)**.
+- Saber con que tecnologías se ha desarrollado **Mi Despensa**.
+- Conocer al equipo que hay por detrás de este desarrollo.
+- Cuál fue el propósito de su creación.
+
+---
+
+## 👥 Autores
+
+- <a href="https://www.linkedin.com/in/silvia-aparicio-mart%C3%ADn-bb465b333" target="_blank" rel="noopener noreferrer"> **Silvia Aparicio Martín** </a> — Diseño UI/UX · Frontend · Desarrollo de interfaz  
+
+- <a href="https://www.linkedin.com/in/manuel-sanz-romero-6a8797320" target="_blank" rel="noopener noreferrer"> **Manuel Sanz Romero** </a> — Lógica · Infraestructura · Frontend   
+
+---
+
+## 📄 Licencia (CC BY-NC 4.0)
+
+Este proyecto está licenciado bajo **Creative Commons Atribución–NoComercial 4.0 Internacional (CC BY-NC 4.0)**.
+
+► Puedes:
+- **Compartir** (copiar y redistribuir) el material en cualquier medio o formato.
+- **Adaptar** (remezclar, transformar y crear a partir del material).
+
+► Condiciones:
+- **Atribución (BY):** debes dar crédito adecuado, enlazar la licencia e indicar si realizaste cambios.
+- **NoComercial (NC):** **no** puedes usar el material con fines comerciales.
+
+Texto completo: https://creativecommons.org/licenses/by-nc/4.0/
+
+---
+
+## 🏷️ Atribución sugerida
+
+Si reutilizas este proyecto (de forma no comercial), utiliza una atribución como:
+
+> “Mi Despensa” por Silvia Aparicio Martín y Manuel Sanz Romero, licenciado bajo CC BY-NC 4.0.  
+> Cambios: *(indica si hiciste cambios)*  
+> Repositorio: https://github.com/Sanz-rm/MiDespensa
