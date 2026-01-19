@@ -4,7 +4,7 @@
   <span>Mi Despensa</span>
 </h1>
 <p> 
-  <b>Proyecto de portafolio versión web de presentación</b> realizado por <b>Manuel Sanz Romero</b> y <b>Silvia Aparicio Martín</b><br/> Organiza tu despensa, ahorra tiempo y evita desperdicio.
+  <b>Proyecto de portafolio versión web de presentación</b> realizado por <b>Manuel Sanz Romero</b> y <b>Silvia Aparicio Martín.</b><br/> Organiza tu despensa, ahorra tiempo y evita desperdicio.
 </p>
 </div>
 
