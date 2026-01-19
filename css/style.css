@@ -1,6 +1,8 @@
 :root{
   --primary: #2F9145;
   --primary-2: #1F6F34;
+  --primary-2-rgb: 13, 82, 31;
+
 
   --bg: #F8FFF4;
   --surface: #FFFFFF;
@@ -806,19 +808,112 @@ section{ padding: 44px 0; }
 }
 
 
-footer{
-  padding: 22px 0 30px;
+/* FOOTER */
+.site-footer{
+  padding: 34px 0 36px;
   border-top: 1px solid var(--border);
-  color: var(--text);
+  background: rgba(var(--primary-2-rgb), 0.7);
+  color: var(--surface);
+}
+
+.footer-inner{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items:start;
+  text-align:left;
+}
+
+.footer-title{
+  font-weight: 900;
+  letter-spacing: .2px;
+  font-size: 15px;
+}
+
+.footer-sub{
+  margin: 8px 0 12px;
+  opacity: .78;
+  line-height: 1.4;
+  max-width: 52ch;
   font-size: 13px;
 }
-.foot{
-  display:flex;
-  flex-direction:column;
-  gap: 10px;
+
+.footer-license{
+  display:inline-flex;
   align-items:center;
-  font-weight: 500;
+  gap: 2px;
+  text-decoration:none;
+  font-weight: 900;
+  font-size: 12px;
+  width: fit-content;
 }
+
+
+.footer-brand .footer-license{
+  display:none;
+}
+
+.footer-license--inline{
+  display:inline-flex;
+}
+
+.footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap: 10px;
+}
+
+.footer-links a{
+  display:inline-flex;
+  align-items:center;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  text-decoration:none;
+  color: var(--primary);
+  font-weight: 900;
+  font-size: 12px;
+  opacity: .92;
+  background: color-mix(in srgb, var(--surface-2) 82%, transparent);
+  transition: transform .12s ease, opacity .12s ease, background .12s ease;
+}
+
+.footer-links a:hover{
+  transform: translateY(-1px);
+  opacity: 1;
+  background: color-mix(in srgb, var(--surface-2) 92%, transparent);
+}
+
+.footer-meta{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap: 4px;
+  flex-wrap:wrap;
+  opacity: .85;
+  font-weight: 700;
+  font-size: 12px;
+  text-align:center;
+  width:100%;
+}
+
+.footer-meta-text{
+  text-align:center;
+}
+
+@media (min-width: 900px){
+  .footer-inner{
+    grid-template-columns: 1.4fr 1fr;
+    gap: 22px;
+  }
+
+  .footer-meta{
+    grid-column: 1 / -1;
+    justify-content:center;
+  }
+}
+
+
 
 /* TABLET */
 @media (min-width: 640px){
