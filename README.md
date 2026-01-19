@@ -17,7 +17,7 @@ Este repositorio es de la web de presentación de nuestro proyecto: Mi Despensa.
 
 ---
 
-## Observaciones
+## 👁️ Observaciones
 
 En esta web podremos:
 - Ver las funciones y ventajas de **Mi Despensa**.
