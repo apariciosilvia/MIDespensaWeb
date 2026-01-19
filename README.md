@@ -22,7 +22,10 @@ Este repositorio es de la web de presentación de nuestro proyecto: Mi Despensa.
 En esta web podremos:
 - Ver las funciones y ventajas de **Mi Despensa**.
 - Acceder a la descarga de la aplicación o acceder su correspondiente web.
-- Ver un vídeo de demostración de uso de **YouTube** o ver el **Prototipo (Visme)**
+- Ver un vídeo de demostración de uso de **YouTube** o ver el **Prototipo (Visme)**.
+- Saber con que tecnologías se ha desarrollado **Mi Despensa**.
+- Conocer al equipo que hay por detrás de este desarrollo.
+- Cuál fue el propósito de su creación.
 
 ---
 
